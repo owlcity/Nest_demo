@@ -1,0 +1,26 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Todo 模型
+model Todo {
+  id          Int      @id @default(autoincrement())
+  title       String   // 任务标题
+  description String?  // 描述，可为空
+  completed   Boolean  @default(false) // 是否完成
+  createdAt   DateTime @default(now())     // 创建时间
+  updatedAt   DateTime @updatedAt          // 更新时间
+
+  @@map("todo") // 数据库表名是 todo
+}
